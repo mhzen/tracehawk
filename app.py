@@ -272,7 +272,7 @@ def main():
             overlay, rows, timing, counts = detect(library, weights, read_pair(test, reference),
                                                    backend, stride, threads, truth, threshold)
             count = f"Defects detected: {len(rows)}." if rows else "No defects detected."
-            status = f"{count} {backend} · Confidence ≥ {confidence:.2f} · Scan {timing.scan_ms:.2f} ms"
+            status = f"{count} {backend} · Confidence ≥ {threshold:.2f} · Scan {timing.scan_ms:.2f} ms"
             if backend == "cuda":
                 status += f" · CUDA setup {timing.cuda_setup_ms:.2f} ms"
             if counts is not None:
